@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>나의 연애 컬러 테스트</title>
+<meta name="description" content="냉장고, 주말, 퇴근 후 습관으로 알아보는 나의 연애 컬러. 질문 10개, 2분이면 끝나요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sws1077.github.io/lovecolor/">
+<meta property="og:title" content="나의 연애 컬러 테스트">
+<meta property="og:description" content="퇴근 후 내 모습으로 보는 연애 스타일. 질문 10개, 2분이면 끝나요.">
+<meta property="og:image" content="https://sws1077.github.io/lovecolor/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14112a">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:'Pretendard',-apple-system,'맑은 고딕',sans-serif;-webkit-font-smoothing:antialiased;background:#14112a;color:#f2efff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button{font:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+
+<!-- ===== 테스트 화면 (세 시안 공통 구조, 모양은 테마 클래스가 결정) ===== -->
+<style>
+.app{min-height:100vh;font-family:var(--font);background:var(--bg);color:var(--ink);transition:background .3s}
+.app .wrap{max-width:460px;margin:0 auto;min-height:100vh;padding:28px 20px 40px;display:flex;flex-direction:column}
+.app .btn{display:block;width:100%;border:0;border-radius:var(--r);padding:17px;font-size:17px;font-weight:700;text-align:center;min-height:52px}
+.app .btn-main{background:var(--main);color:var(--on-main)}
+.app .btn-sub{background:transparent;color:var(--ink);border:1.5px solid var(--line);margin-top:10px}
+.app .tag{align-self:flex-start;font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:20px;background:var(--tag);color:var(--tag-ink);margin-bottom:16px}
+.app h1{font-family:var(--head);font-size:32px;line-height:1.25;letter-spacing:-.5px;font-weight:var(--hw);margin-bottom:12px;word-break:keep-all}
+.app .lead{font-size:16px;line-height:1.65;color:var(--sub);margin-bottom:24px;word-break:keep-all}
+.app .swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:24px}
+.app .sw{border-radius:var(--r2);height:64px;position:relative}
+.app .meta{font-size:13px;color:var(--sub);text-align:center;margin-top:12px}
+.app .top{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.app .back{border:0;background:none;font-size:22px;color:var(--sub);width:44px;height:44px;margin-left:-12px}
+.app .back[disabled]{visibility:hidden}
+.app .prog{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.app .prog i{display:block;height:100%;background:var(--main);border-radius:3px;transition:width .25s}
+.app .cnt{font-size:13px;color:var(--sub);min-width:40px;text-align:right}
+.app .qn{font-size:14px;font-weight:700;color:var(--accent);margin-bottom:10px}
+.app .qt{font-family:var(--head);font-size:23px;line-height:1.42;font-weight:var(--hw);margin-bottom:26px;word-break:keep-all}
+.app .opts{display:flex;flex-direction:column;gap:10px}
+.app .opt{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:var(--r);padding:17px 18px;font-size:16px;line-height:1.45;text-align:left;word-break:keep-all;min-height:54px;transition:border-color .15s,background .15s}
+.app .opt:hover{border-color:var(--accent)}
+.app .opt.pick{border-color:var(--accent);background:var(--pick)}
+.app .rl{font-size:14px;color:var(--sub);text-align:center;margin-bottom:10px}
+.app .hero{border-radius:var(--r3);padding:34px 22px 28px;text-align:center;margin-bottom:14px;position:relative;overflow:hidden}
+.app .orb{width:150px;height:150px;border-radius:50%;margin:0 auto 20px}
+.app .cname{font-size:13px;letter-spacing:.5px;margin-bottom:6px;opacity:.85}
+.app .rn{font-family:var(--head);font-size:30px;font-weight:var(--hw);letter-spacing:-.5px;margin-bottom:8px}
+.app .rline{font-size:16px;font-weight:600;word-break:keep-all}
+.app .box{background:var(--card);border-radius:var(--r2);padding:20px 22px;margin-bottom:12px;border:var(--box-line)}
+.app .box h3{font-size:14px;color:var(--sub);font-weight:600;margin-bottom:10px}
+.app .box p{font-size:15.5px;line-height:1.75;word-break:keep-all}
+.app .box p+p{margin-top:8px}
+.app .box ul{list-style:none}
+.app .box li{font-size:15px;line-height:1.6;padding-left:15px;position:relative;word-break:keep-all}
+.app .box li+li{margin-top:4px}
+.app .box li:before{content:'';position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--dot)}
+.app .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.app .pair div{border-radius:var(--r2);padding:14px 10px;text-align:center;background:var(--soft)}
+.app .pair b{display:block;font-size:12px;color:var(--sub);font-weight:600;margin-bottom:8px}
+.app .pair i{display:block;width:34px;height:34px;border-radius:50%;margin:0 auto 6px}
+.app .pair span{font-size:14.5px;font-weight:700}
+.app .all{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.app .all button{border:0;border-radius:var(--r2);padding:12px 4px;background:var(--soft);color:var(--ink);font-size:12.5px;font-weight:600;line-height:1.35;word-break:keep-all;min-height:44px}
+.app .all button.me{outline:2px solid var(--accent)}
+.app .all i{display:block;width:26px;height:26px;border-radius:50%;margin:0 auto 6px}
+.app .foot{font-size:12px;color:var(--sub);opacity:.8;text-align:center;margin-top:26px;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);max-width:calc(100% - 40px);background:#1d1b18;color:#fff;font-size:14px;line-height:1.5;padding:11px 18px;border-radius:18px;opacity:0;transition:opacity .2s;pointer-events:none;text-align:center;z-index:50}
+.toast.on{opacity:.94}
+
+/* ② 아우라 나이트 */
+.t-b{--font:'Pretendard',sans-serif;--head:'Pretendard',sans-serif;--hw:800;--bg:#14112a;--card:rgba(255,255,255,.06);--ink:#f2efff;--sub:#a59fc4;--line:rgba(255,255,255,.14);--main:#f2efff;--on-main:#14112a;--accent:#c9b8ff;--pick:rgba(201,184,255,.16);--tag:rgba(255,255,255,.1);--tag-ink:#d8ccff;--soft:rgba(255,255,255,.06);--dot:#c9b8ff;--r:16px;--r2:18px;--r3:28px;--box-line:1px solid rgba(255,255,255,.08)}
+.t-b .hero{background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--g) 38%,transparent),transparent 70%)}
+.t-b .orb{background:radial-gradient(circle at 50% 50%,#fff 0%,var(--g) 32%,color-mix(in srgb,var(--g) 40%,transparent) 62%,transparent 72%)!important;filter:blur(1px);width:190px;height:190px;animation:pulse 3.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06);opacity:.9}}
+.t-b .sw{background:var(--g)!important;box-shadow:0 0 18px -2px var(--g);border-radius:50%;width:56px;height:56px;margin:0 auto}
+.t-b .rline{color:var(--accent)}
+.t-b .pair i,.t-b .all i{background:var(--g)!important;box-shadow:0 0 12px var(--g)}
+
+.app .hero .chip{display:none}
+</style>
+
+<div class="app t-b" id="app"><div class="wrap" id="wrap"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+// ── 결과 6색 ──
+const T = {
+  P:{c:'#f4a88b',cd:'#c9694a',cink:'#3b1d12',cn:'APRICOT',n:'살구빛 다정형',l:'좋아하는 사람 밥부터 챙기는 따뜻한 연애',
+     d:['마음이 가면 말보다 행동으로 먼저 보여 주는 타입이에요. 퇴근길에 상대가 좋아하는 간식을 하나 더 사 오고, 아픈 날엔 죽부터 끓여요.','받는 것보다 주는 데서 행복을 느끼지만, 가끔은 나도 챙김받고 싶다고 말해도 괜찮아요.'],
+     s:['밥은 먹었어?','이거 너 좋아하는 거라 샀어','오늘 하루 어땠어?'],g:'N',b:'R'},
+  L:{c:'#b9a6e8',cd:'#7a62c4',cink:'#221640',cn:'LAVENDER',n:'라벤더빛 독립형',l:'같이 있어도 각자의 시간이 소중한 연애',
+     d:['연애를 해도 내 생활 리듬은 지키는 타입이에요. 혼자 있는 시간에 충전하고, 그래서 함께 있을 때 더 다정해져요.','적당한 거리가 오히려 오래가는 비결이라는 걸 알아요. 다만 상대가 서운해하지 않게 "혼자 있고 싶다"는 마음을 미리 말해 주세요.'],
+     s:['오늘은 각자 쉬고 내일 보자','나 이 시간엔 운동해','연락 늦어도 걱정하지 마'],g:'M',b:'R'},
+  R:{c:'#d7263d',cd:'#b01d31',cink:'#fff',cn:'CHERRY RED',n:'체리빛 직진형',l:'좋으면 좋다고, 밀당 없는 솔직한 연애',
+     d:['마음을 숨기는 게 더 어려운 타입이에요. 좋아하는 사람이 생기면 먼저 연락하고, 서운한 건 그날 바로 풀어요.','솔직함 덕분에 오해가 적은 연애를 해요. 가끔은 상대가 생각할 시간을 갖도록 한 박자 기다려 주는 것도 좋아요.'],
+     s:['보고 싶어서 연락했어','우리 지금 얘기하자','나 너 좋아해'],g:'Y',b:'L'},
+  M:{c:'#7fd1b9',cd:'#1f6e58',cink:'#0f2e25',cn:'MINT',n:'민트빛 계획형',l:'차근차근 쌓아 가는 믿음직한 연애',
+     d:['서두르지 않고 천천히 알아 가는 타입이에요. 기념일은 몇 주 전부터 준비하고, 약속은 꼭 지켜요.','함께하면 마음이 편안해지는 사람이에요. 계획대로 안 되는 날도 있다는 걸 받아들이면 연애가 더 즐거워져요.'],
+     s:['다음 주 토요일 몇 시에 볼까?','거기 미리 예약해 둘게','우리 천천히 알아 가자'],g:'L',b:'Y'},
+  Y:{c:'#f6d04d',cd:'#7d6200',cink:'#3a2e05',cn:'LEMON',n:'레몬빛 즉흥형',l:'오늘 뭐 할지 모르는 설렘 가득한 연애',
+     d:['"지금 갈래?"가 데이트 시작인 타입이에요. 계획 없이 떠난 근교 여행이 오래 기억에 남고, 함께 있으면 심심할 틈이 없어요.','에너지로 상대를 웃게 만드는 사람이에요. 가끔은 상대가 미리 알고 싶어 하는 일정을 챙겨 주면 더 좋아요.'],
+     s:['지금 바다 보러 갈래?','오늘은 그냥 걷자','계획? 가면서 짜자'],g:'R',b:'M'},
+  N:{c:'#2e3a5f',glow:'#6f86d6',cd:'#2e3a5f',cink:'#fff',cn:'MIDNIGHT NAVY',n:'미드나잇 집콕형',l:'둘이 이불 속에서 영화 보는 게 최고의 데이트',
+     d:['화려한 데이트보다 편안한 시간을 좋아하는 타입이에요. 배달 음식에 영화 한 편, 잘 자 인사 한마디면 충분해요.','함께 있을 때 가장 나다운 모습을 보여 주는 사람이에요. 가끔은 밖으로 나가 새로운 추억을 만드는 것도 좋아요.'],
+     s:['오늘은 집에서 쉴까?','잘 자, 내일 봐','이 영화 같이 볼래?'],g:'P',b:'Y'}
+};
+const ORDER = ['P','L','R','M','Y','N'];
+
+// ── 질문 10개 — 답마다 한 색에 1점 ──
+const Q = [
+  {q:'퇴근하고 자취방에 들어서면 제일 먼저 하는 일은?',o:[['냉장고부터 열고 저녁 메뉴 고민','P'],['아무 말 없이 혼자 쉬는 시간부터','L'],['내일 할 일을 메모해 둔다','M'],['씻지도 않고 바로 이불 속','N']]},
+  {q:'주말 오후, 친구가 갑자기 "뭐 해?" 하고 연락하면?',o:[['"지금 나와!" 바로 약속','R'],['"그럼 어디 갈까?" 일단 나간다','Y'],['답장은 저녁에 천천히','L'],['"집이야~" 솔직하게 집콕 선언','N']]},
+  {q:'장 보러 마트에 가면 나는?',o:[['적어 간 목록대로 딱 산다','M'],['누구 해 먹일 생각에 넉넉하게','P'],['눈에 띈 신상부터 집는다','Y'],['고민 없이 첫눈에 고른 걸로','R']]},
+  {q:'내 자취방에서 가장 신경 쓴 곳은?',o:[['푹신한 침구와 이불','N'],['나만의 취미 공간','L'],['자주 바뀌는 소품들','Y'],['손님 맞을 작은 식탁','P']]},
+  {q:'설레는 사람이 생기면 나는?',o:[['먼저 연락한다','R'],['천천히 알아본다','M'],['그래도 내 생활은 지킨다','L'],['뭘 챙겨 줄지부터 생각한다','P']]},
+  {q:'가장 좋아하는 데이트는?',o:[['집에서 영화 보며 뒹굴기','N'],['계획 없는 근교 여행','Y'],['직접 싼 도시락 들고 피크닉','P'],['미리 예약해 둔 맛집','M']]},
+  {q:'연인과 다퉜을 때 나는?',o:[['그날 바로 풀어야 잠이 온다','R'],['혼자 생각할 시간이 필요하다','L'],['뭐가 문제였는지 차분히 정리한다','M'],['맛있는 걸 해 주며 화해한다','P']]},
+  {q:'연락은 어떤 스타일?',o:[['생각나면 바로바로','R'],['하루 한두 번이면 충분','L'],['기분 따라 몰아서','Y'],['잘 자 인사는 꼭','N']]},
+  {q:'100일 기념일, 나라면?',o:[['몇 주 전부터 계획','M'],['당일 즉흥 이벤트','Y'],['손편지와 직접 만든 요리','P'],['둘이 집에서 조용히','N']]},
+  {q:'자취하면서 제일 좋은 점은?',o:[['누구 눈치 안 보는 자유','L'],['나만의 아늑한 공간','N'],['언제든 훌쩍 떠날 수 있음','Y'],['하고 싶은 걸 바로 할 수 있음','R']]}
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const vars = k => `--c:${T[k].c};--g:${T[k].glow||T[k].c};--cd:${T[k].cd};--cink:${T[k].cink}`;
+
+// ── 화면 HTML (시안 공통) ──
+const startHTML = () => `
+  <span class="tag">2분 테스트 · 질문 10개</span>
+  <h1>퇴근 후 내 모습으로 보는<br>나의 연애 컬러</h1>
+  <p class="lead">냉장고, 주말, 연락 습관까지.<br>평소 내 모습에 가장 가까운 걸 골라 보세요.</p>
+  <div class="swatches">${ORDER.map(k=>`<div class="sw" style="background:${T[k].c};${vars(k)}"></div>`).join('')}</div>
+  <button class="btn btn-main" data-act="go">내 연애 컬러 찾기</button>
+  <p class="meta">가입 없이 바로 · 결과는 친구에게 공유할 수 있어요</p>
+  <p class="foot">재미로 보는 테스트예요. 답은 서버에 저장되지 않아요.</p>`;
+
+const qHTML = (i, picked) => `
+  <div class="top">
+    <button class="back" data-act="back" aria-label="이전으로">←</button>
+    <div class="prog"><i style="width:${i/Q.length*100}%"></i></div>
+    <span class="cnt">${i+1} / ${Q.length}</span>
+  </div>
+  <p class="qn">Q${i+1}</p>
+  <h2 class="qt">${esc(Q[i].q)}</h2>
+  <div class="opts">${Q[i].o.map((o,j)=>`<button class="opt${picked===j?' pick':''}" data-act="pick" data-j="${j}">${esc(o[0])}</button>`).join('')}</div>`;
+
+const resultHTML = (k, mode, mine) => {
+  const t = T[k];
+  const label = mode==='mine' ? '나의 연애 컬러는' : mode==='friend' ? '친구의 연애 컬러는' : '이런 컬러도 있어요';
+  let again;
+  if (mode==='mine') again = `<button class="btn btn-sub" data-act="restart">테스트 다시 하기</button>`;
+  else if (mine) again = `<button class="btn btn-sub" data-act="mine">내 결과 다시 보기</button>`;
+  else again = `<button class="btn btn-main" data-act="restart">나도 테스트해 보기</button>`;
+  return `
+  <p class="rl">${label}</p>
+  <div class="hero" style="${vars(k)}">
+    <span class="chip">${t.cn} · ${t.c.toUpperCase()}</span>
+    <div class="orb" style="background:${t.c}"></div>
+    <div class="cname">${t.cn}</div>
+    <div class="rn">${esc(t.n)}</div>
+    <div class="rline">${esc(t.l)}</div>
+  </div>
+  <div class="box"><h3>나는 이런 사람</h3>${t.d.map(p=>`<p>${esc(p)}</p>`).join('')}</div>
+  <div class="box"><h3>연애할 때 자주 하는 말</h3><ul>${t.s.map(x=>`<li>"${esc(x)}"</li>`).join('')}</ul></div>
+  <div class="box"><h3>컬러 궁합</h3><div class="pair">
+    <div><b>잘 어울리는 컬러</b><i style="background:${T[t.g].c};${vars(t.g)}"></i><span>${esc(T[t.g].n)}</span></div>
+    <div><b>살짝 부딪히는 컬러</b><i style="background:${T[t.b].c};${vars(t.b)}"></i><span>${esc(T[t.b].n)}</span></div>
+  </div></div>
+  ${mine ? `<button class="btn btn-main" data-act="share">내 결과 공유하기</button>` : ''}
+  ${again}
+  <div class="box" style="margin-top:12px"><h3>다른 컬러 구경하기</h3><div class="all">${ORDER.map(x=>`<button data-act="see" data-k="${x}" class="${x===(mine||k)?'me':''}" style="${vars(x)}"><i style="background:${T[x].c}"></i>${esc(T[x].n)}</button>`).join('')}</div></div>
+  <p class="foot">재미로 보는 테스트예요. 답은 서버에 저장되지 않아요.</p>`;
+};
+
+// ── 테스트 진행 ──
+const app = document.getElementById('app'), wrap = document.getElementById('wrap');
+let ans = [], cur = 0, busy = false, mine = null, timer = 0;
+
+const score = () => {
+  const c = {}, last = {};
+  ans.forEach((j, i) => { const k = Q[i].o[j][1]; c[k] = (c[k]||0) + 1; last[k] = i; });
+  return ORDER.reduce((best, k) => (c[k]||0) > (c[best]||0) || ((c[k]||0) === (c[best]||0) && (last[k] ?? -1) > (last[best] ?? -1)) ? k : best, ORDER[0]);
+};
+const draw = html => { wrap.innerHTML = html; window.scrollTo(0, 0); };
+const showStart = () => draw(startHTML());
+const showQ = () => draw(qHTML(cur, ans[cur]));
+const showR = (k, mode) => draw(resultHTML(k, mode, mine));
+const remember = k => { try { k ? sessionStorage.setItem('lovecolor-mine', k) : sessionStorage.removeItem('lovecolor-mine'); } catch (e) {} };
+
+const toast = msg => { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200); };
+const oldCopy = v => {
+  const ta = document.createElement('textarea'); ta.value = v; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta); toast(ok ? '링크를 복사했어요' : '주소창의 주소를 복사해 공유해 주세요');
+};
+const copyLink = v => navigator.clipboard ? navigator.clipboard.writeText(v).then(() => toast('링크를 복사했어요'), () => oldCopy(v)) : oldCopy(v);
+
+wrap.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const act = b.dataset.act;
+  if (act === 'go' || act === 'restart') { ans = []; cur = 0; mine = null; remember(null); showQ(); }
+  else if (act === 'back') { if (busy) return; if (cur > 0) { cur--; showQ(); } else showStart(); }
+  else if (act === 'pick') {
+    if (busy) return; busy = true;
+    ans[cur] = +b.dataset.j; b.classList.add('pick');
+    timer = setTimeout(() => {
+      busy = false;
+      if (cur < Q.length - 1) { cur++; showQ(); }
+      else { mine = score(); remember(mine); showR(mine, 'mine'); }
+    }, 220);
+  }
+  else if (act === 'see') { const k = b.dataset.k; showR(k, mine && k === mine ? 'mine' : 'browse'); }
+  else if (act === 'mine') showR(mine, 'mine');
+  else if (act === 'share') {
+    const url = location.origin + location.pathname + '?r=' + mine;
+    const text = '내 연애 컬러는 ' + T[mine].n + '! 너는 무슨 색이야?';
+    if (navigator.share) navigator.share({ title: '나의 연애 컬러 테스트', text, url }).catch(err => { if (!err || err.name !== 'AbortError') copyLink(text + ' ' + url); });
+    else copyLink(text + ' ' + url);
+  }
+});
+
+// 공유 링크(?r=)로 들어온 경우
+const m = location.search.match(/[?&]r=([PLRMYN])(?:&|$)/);
+if (m) {
+  let saved = null; try { saved = sessionStorage.getItem('lovecolor-mine'); } catch (e) {}
+  if (saved === m[1]) { mine = saved; showR(saved, 'mine'); } else showR(m[1], 'friend');
+} else showStart();
+}
+</script>
+</body>
+</html>
